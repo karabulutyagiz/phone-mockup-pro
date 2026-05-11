@@ -1,36 +1,72 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Phone Mockup Pro
+
+Phone Mockup Pro is a browser-based mockup editor for creating polished iPhone product visuals from screenshots. It focuses on a simple workflow: upload screenshots, adjust the phone framing, choose a background style, and export clean PNG assets in common social/app-store sizes.
+
+## Why I Built It
+
+I built this project to solve a practical design/developer workflow problem: quickly producing good-looking app presentation images without opening a separate design tool. The project demonstrates client-side image handling, canvas rendering, responsive UI composition, and export-focused product thinking in a Next.js application.
+
+## Features
+
+- Upload one or multiple PNG, JPG, or WebP images
+- Smart initial crop placement for uploaded screenshots
+- Drag and zoom controls for precise screenshot positioning
+- iPhone device template selection
+- Multiple device color options
+- Background presets with generated canvas gradients and glow effects
+- Export presets for story, square, tall, and App Store-style dimensions
+- Single PNG export and batch export support
+- Responsive editor layout for desktop and smaller screens
+
+## Tech Stack
+
+- Next.js 15
+- React 18
+- TypeScript
+- Tailwind CSS
+- HTML Canvas API
+
+## Technical Highlights
+
+- The mockup is rendered directly with the Canvas API instead of relying on static exported images.
+- Uploaded images are loaded in the browser with `FileReader` and kept client-side.
+- Device geometry, screen clipping, background generation, and export presets are separated into `src/lib/mockup.ts`.
+- Export output is generated from a hidden canvas at the selected target resolution.
+- The UI is built with reusable panel/control patterns while keeping the core editor flow straightforward.
 
 ## Getting Started
 
-First, run the development server:
+Install dependencies:
+
+```bash
+npm install
+```
+
+Run the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000` in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Available Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run dev
+npm run build
+npm run start
+npm run lint
+```
 
-## Learn More
+## Project Structure
 
-To learn more about Next.js, take a look at the following resources:
+```text
+src/app/page.tsx      Main editor interface and user interactions
+src/lib/mockup.ts     Canvas rendering, device templates, backgrounds, export helpers
+public/frames/        Device/frame assets
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Notes
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+This project runs entirely in the browser. Uploaded screenshots are not sent to a backend, which keeps the workflow fast and private.
